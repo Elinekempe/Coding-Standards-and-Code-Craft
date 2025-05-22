@@ -16,7 +16,30 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(Input.GetAxis("Horizontal") * speed, rb.linearVelocity.y);
 
-        if (Input.GetKey(KeyCode.Space))
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x, speed);
+        // Only jump when grounded and space is pressed
+        if (isGrounded && Input.GetKeyDown(KeyCode.Space))
+        {
+            // rb.linearVelocity = new Vector2(rb.linearVelocity.x, speed * 0.8f);
+            // Alternative approach using AddForce:
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        }
+    }
+    
+    // Detect when player enters collision with Ground
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = true;
+        }
+    }
+    
+    // Detect when player leaves collision with Ground
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = false;
+        }
     }
 }
