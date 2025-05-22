@@ -14,6 +14,6 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(Input.GetAxis("Horizontal") * speed, rb.linearVelocity.y);
 
         if (Input.GetKey(KeyCode.Space))
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x, speed);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, speed * 0.8f);
     }
 }
