@@ -1,0 +1,18 @@
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+public class CoinCollector : MonoBehaviour
+{
+  [SerializeField] private TextMeshProUGUI coinText;
+  public int coin = 0;
+
+  private void OnTriggerEnter2D(Collider2D other)
+  {
+    if (other.CompareTag("Coin"))
+    {
+      coin++;
+      coinText.text = "Coin: " + coin;
+      Destroy(other.gameObject);
+    }
+  }
+}
