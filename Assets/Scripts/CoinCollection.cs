@@ -11,7 +11,7 @@ public class CoinCollector : MonoBehaviour
     if (other.CompareTag("Coin"))
     {
       coin++;
-      coinText.text = "Coin: " + coin;
+      coinText.text = "Coins: " + coin.ToString();
       Destroy(other.gameObject);
     }
   }

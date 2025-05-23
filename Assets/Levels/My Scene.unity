@@ -2674,7 +2674,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -726, y: 408}
+  m_AnchoredPosition: {x: -815, y: 467}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1467060191
@@ -3459,8 +3459,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c749f59f15fbdb04e8723a973bbb44e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coinText: {fileID: 0}
-  coin: 5
+  coinText: {fileID: 1467060191}
+  coin: 0
 --- !u!1 &1788481361
 GameObject:
   m_ObjectHideFlags: 0
