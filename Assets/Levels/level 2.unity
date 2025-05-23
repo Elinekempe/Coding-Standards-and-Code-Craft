@@ -5688,7 +5688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coinCollector: {fileID: 1672667108}
   coinThreshold: 1
-  sceneToLoad: My Scene
+  sceneToLoad: Level 34
 --- !u!70 &2137553955
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
