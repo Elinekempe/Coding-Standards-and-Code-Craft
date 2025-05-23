@@ -6,6 +6,11 @@ public class CoinCollector : MonoBehaviour
   [SerializeField] private TextMeshProUGUI coinText;
   public int coin = 0;
 
+  private void Awake()
+  {
+    DontDestroyOnLoad(gameObject);
+  }
+
   private void OnTriggerEnter2D(Collider2D other)
   {
     if (other.CompareTag("Coin"))
