@@ -8,6 +8,7 @@ TagManager:
   - Coin
   - Wall
   - SecretCoin
+  - Jump Potion
   layers:
   - Default
   - TransparentFX

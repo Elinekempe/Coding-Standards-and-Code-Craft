@@ -2,18 +2,17 @@ using System;
 using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float speed;
-    [SerializeField] private float jumpForce = 7f; // Jump force value to control jump height
-    [SerializeField] private float wallJumpDuration = 0.5f; // Duration of wall jump effect
-    [SerializeField] private float wallJumpForce = 5f; // Force applied when wall jumping
+    [SerializeField] public float speed;
+    [SerializeField] private float jumpForce = 7f;
+    [SerializeField] private float wallJumpForce = 15f;
     protected Rigidbody2D rb;
 
-    private bool isGrounded = false; // Track if player is on ground
-    private bool isOnWall = false; // Track if player is on wall
-    private bool isWallJumping = false; // Track if player is currently wall jumping
-    private float wallJumpTimer = 0f; // Timer for wall jump duration
-    [SerializeField] private float wallDirectionX = 0f; // Direction of wall relative to player
-    [SerializeField] private float wallDirectionY = 0f; // Direction of wall relative to player
+    private bool isGrounded = false;
+    private bool isOnWall = false;
+    [SerializeField] private float wallDirectionX = 0f;
+    [SerializeField] private float wallDirectionY = 0f;
+
+    [SerializeField] private int extraJumpsAvailable = 0;
 
     private void Awake()
     {
@@ -24,25 +23,8 @@ public class PlayerMovement : MonoBehaviour
     {
         float horizontalInput = Input.GetAxis("Horizontal");
 
-        // Handle wall jump timer and movement
-        if (isWallJumping)
-        {
-            wallJumpTimer -= Time.deltaTime;
-
-            // During wall jump, push player away from wall
-            rb.linearVelocity = new Vector2(wallDirectionX * wallJumpForce, rb.linearVelocity.y);
-
-            // End wall jump state after timer expires
-            if (wallJumpTimer <= 0f)
-            {
-                isWallJumping = false;
-            }
-        }
-        else
-        {
-            // Normal movement when not wall jumping
-            rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
-        }
+        // Normal movement - always allow horizontal input
+        rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
 
         // Handle jumping
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W))
@@ -60,17 +42,26 @@ public class PlayerMovement : MonoBehaviour
                 // If on wall and grounded, allow jumping
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             }
+            else if (extraJumpsAvailable > 0 && !isGrounded && !isOnWall)
+            {
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+
+                // Use extra jump when in the air
+                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                extraJumpsAvailable--;
+            }
         }
     }
 
-    // Initiate wall jump pushing away from wall
+    // Initiate wall jump by applying immediate impulse force
     private void InitiateWallJump()
     {
-        isWallJumping = true;
-        wallJumpTimer = wallJumpDuration;
+        // Zero horizontal velocity first for consistent wall jump
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.x);
 
-        // Apply vertical force for the jump
-        rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        // Apply both vertical and horizontal forces for the wall jump
+        Vector2 wallJumpDirection = new Vector2(wallDirectionX * wallJumpForce, jumpForce);
+        rb.AddForce(wallJumpDirection, ForceMode2D.Impulse);
     }
 
     // Detect when player enters collision with Ground
@@ -118,7 +109,7 @@ public class PlayerMovement : MonoBehaviour
         {
             // Player is on top of the wall
             isOnWall = false;
-            isGrounded = true; // Set grounded to true if on top of wall
+            isGrounded = true;
         }
         else
         {
@@ -127,5 +118,8 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-
+    public void GiveExtraJump()
+    {
+        extraJumpsAvailable++;
+    }
 }
