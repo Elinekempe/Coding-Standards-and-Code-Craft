@@ -5,7 +5,7 @@ public class PortalHandler : MonoBehaviour
 {
     [SerializeField] private CoinCollector coinCollector;
     [SerializeField] private int coinThreshold = 1;
-    [SerializeField] private string sceneToLoad;
+    [SerializeField] private Vector2 teleportPosition = new Vector2(-28f, -13f);
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,13 +28,10 @@ public class PortalHandler : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (GetComponent<SpriteRenderer>().enabled)
+        if (GetComponent<SpriteRenderer>().enabled && other.CompareTag("Player"))
         {
-            Debug.Log("Portal touched");
-            if (!string.IsNullOrEmpty(sceneToLoad))
-            {
-                SceneManager.LoadScene(sceneToLoad);
-            }
+            Debug.Log("Portal touched - teleporting player");
+            other.transform.position = teleportPosition;
         }
     }
 }

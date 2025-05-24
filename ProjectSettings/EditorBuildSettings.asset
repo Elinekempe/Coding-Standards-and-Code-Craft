@@ -6,7 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Levels/Level 34.unity
+    path: Assets/Levels/Level 1.unity
+    guid: bfd47fb82b4e38d43926a6016603c911
+  - enabled: 1
+    path: Assets/Levels/Level 2.unity
+    guid: 2a2bb2d6b39e6ba47b5e9a29c9dbf206
+  - enabled: 1
+    path: Assets/Levels/Level 3.unity
+    guid: f7aeea8f7c0abcb43992dff11bcfb07f
+  - enabled: 1
+    path: Assets/Levels/Level 4.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
