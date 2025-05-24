@@ -174,9 +174,10 @@ GameObject:
   - component: {fileID: 208143227}
   - component: {fileID: 208143229}
   - component: {fileID: 208143228}
+  - component: {fileID: 208143230}
   m_Layer: 0
   m_Name: S_ItemNoOutline_JarGreen_00
-  m_TagString: Jump Potion
+  m_TagString: JumpPot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -190,11 +191,11 @@ Transform:
   m_GameObject: {fileID: 208143226}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.539019, y: -7.1845417, z: 0.09713453}
+  m_LocalPosition: {x: -15.54, y: -4.05, z: 0}
   m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 1788481362}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &208143228
 CircleCollider2D:
@@ -287,6 +288,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &208143230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208143226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3153d084238ae41b8b71d28ce0b8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speedBoost: 2
+  duration: 5
+  isJumpPot: 1
 --- !u!1 &237965657
 GameObject:
   m_ObjectHideFlags: 0
@@ -1786,10 +1802,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 10
   jumpForce: 7
-  wallJumpDuration: 0.3
-  wallJumpForce: 5
+  wallJumpForce: 15
   wallDirectionX: 0
   wallDirectionY: 0
+  extraJumpsAvailable: 0
 --- !u!70 &1672667107
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -1871,7 +1887,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1575407451}
-  - {fileID: 208143227}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2113467470
@@ -47318,3 +47333,4 @@ SceneRoots:
   - {fileID: 5707022141831906175}
   - {fileID: 1054296824}
   - {fileID: 357485085}
+  - {fileID: 208143227}
