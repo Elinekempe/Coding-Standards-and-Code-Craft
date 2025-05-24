@@ -38762,34 +38762,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6562108012650150966, guid: 5119bd8394a08754182a615483afe96f, type: 3}
+      propertyPath: sceneToLoad
+      value: Level 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1634387832267753073, guid: 5119bd8394a08754182a615483afe96f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2137553951}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5119bd8394a08754182a615483afe96f, type: 3}
---- !u!1 &2137553950 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1634387832267753073, guid: 5119bd8394a08754182a615483afe96f, type: 3}
-  m_PrefabInstance: {fileID: 2137553949}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2137553951
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2137553950}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88953f9d6f2ffb744a809e2ad3e0f481, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  coinCollector: {fileID: 1672667108}
-  coinThreshold: 1
-  sceneToLoad: My Scene
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
