@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public float speed;
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float wallJumpForce = 15f;
+    [SerializeField] private float maxGroundSpeed = 10f; // Maximum allowed speed on ground
     protected Rigidbody2D rb;
 
     private bool isGrounded = false;
@@ -13,6 +14,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float wallDirectionY = 0f;
 
     [SerializeField] private int extraJumpsAvailable = 0;
+
+    private bool wallJumping = false;
+    private float wallJumpTime = 0.2f;
+    private float wallJumpTimer = 0f;
 
     private void Awake()
     {
@@ -23,50 +28,74 @@ public class PlayerMovement : MonoBehaviour
     {
         float horizontalInput = Input.GetAxis("Horizontal");
 
-        // Normal movement - always allow horizontal input
-        rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
+        // Prevent horizontal movement for a short time after wall jump
+        if (wallJumping)
+        {
+            wallJumpTimer -= Time.deltaTime;
+            if (wallJumpTimer <= 0f)
+            {
+                wallJumping = false;
+            }
+        }
+
+        // Normal movement - always allow horizontal input unless wall jumping
+        if (!wallJumping)
+        {
+            rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
+        }
+
+        // Clamp velocity when on ground
+        if (isGrounded)
+        {
+            float clampedX = Mathf.Clamp(rb.linearVelocity.x, -maxGroundSpeed, maxGroundSpeed);
+            rb.linearVelocity = new Vector2(clampedX, rb.linearVelocity.y);
+        }
 
         // Handle jumping
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W))
         {
-            if (isOnWall && Mathf.Abs(wallDirectionX) > 0.5f && !isGrounded) // On wall side (not top)
+            bool onRamp = IsOnRamp();
+            float velocityThreshold = 2f;
+            float jumpImpulse = (onRamp && rb.linearVelocity.magnitude > velocityThreshold) ? 2f : jumpForce;
+
+            if (isOnWall && !isGrounded && Mathf.Abs(wallDirectionX) > 0.9f)
             {
                 InitiateWallJump();
             }
             else if (isGrounded)
             {
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            }
-            else if (isOnWall && isGrounded)
-            {
-                // If on wall and grounded, allow jumping
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                rb.AddForce(Vector2.up * jumpImpulse, ForceMode2D.Impulse);
             }
             else if (extraJumpsAvailable > 0 && !isGrounded && !isOnWall)
             {
-                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-
-                // Use extra jump when in the air
+                rb.linearVelocity = Vector2.zero;
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
                 extraJumpsAvailable--;
             }
         }
     }
 
-    // Initiate wall jump by applying immediate impulse force
+    // Initiate wall jump by applying immediate impulse force away from wall
     private void InitiateWallJump()
     {
-        // Zero horizontal velocity first for consistent wall jump
-        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.x);
+        // Reset velocity for consistent wall jump
+        rb.linearVelocity = Vector2.zero;
 
-        // Apply both vertical and horizontal forces for the wall jump
-        Vector2 wallJumpDirection = new Vector2(wallDirectionX * wallJumpForce, jumpForce);
-        rb.AddForce(wallJumpDirection, ForceMode2D.Impulse);
+        // Calculate direction: away from wall and up
+        Vector2 wallJumpDirection = new Vector2(Mathf.Sign(wallDirectionX), 1).normalized;
+        rb.AddForce(wallJumpDirection * wallJumpForce, ForceMode2D.Impulse);
+
+        wallJumping = true;
+        wallJumpTimer = wallJumpTime;
+        isOnWall = false;
     }
 
-    // Detect when player enters collision with Ground
+    // Detect when player enters collision with Ground or Wall
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (wallJumping)
+            return; // Prevent wall re-detection during wall jump
+
         if (collision.gameObject.CompareTag("Ground"))
         {
             CheckWallCollision(collision);
@@ -77,7 +106,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // Detect when player leaves collision with Ground
+    // Detect when player leaves collision with Ground or Wall
     private void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
@@ -116,6 +145,15 @@ public class PlayerMovement : MonoBehaviour
             // Player is on the side of the wall
             isOnWall = true;
         }
+    }
+
+    // Returns true if the player is on a ramp (based on wallDirectionX/Y)
+    private bool IsOnRamp()
+    {
+        if (!isGrounded) return false;
+        float absWallY = Mathf.Abs(wallDirectionY);
+        float absWallX = Mathf.Abs(wallDirectionX);
+        return (absWallY >= 0.13f && absWallY <= 0.82f) || (absWallX >= 0.13f && absWallX <= 0.82f);
     }
 
     public void GiveExtraJump()

@@ -1706,7 +1706,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0027866662, y: 0.0058485568}
+  m_Offset: {x: 0.0035827756, y: -0.0010998994}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1716,7 +1716,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.23739627, y: 0.25567582}
+  m_Size: {x: 0.15497741, y: 0.16419238}
   m_EdgeRadius: 0
 --- !u!212 &1672667104
 SpriteRenderer:
@@ -1801,7 +1801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 10
-  jumpForce: 7
+  jumpForce: 8
   wallJumpForce: 15
   wallDirectionX: 0
   wallDirectionY: 0
@@ -30286,8 +30286,8 @@ Tilemap:
   - first: {x: -31, y: 17, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 12
-      m_TileSpriteIndex: 12
+      m_TileIndex: 16
+      m_TileSpriteIndex: 16
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -47089,7 +47089,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 396b1baf2192aef44a13e76109acea5e, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 37
+  - m_RefCount: 36
     m_Data: {fileID: 11400000, guid: 1788159ba17cd6c498ef34e2bdccb310, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 3c627032922ba4f41800c61ad3b1c227, type: 2}
@@ -47097,7 +47097,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 4ae88e0e536c2aa44986f74e5e5641a9, type: 2}
   - m_RefCount: 13
     m_Data: {fileID: 11400000, guid: 83bac5aede54fb940933dd003173dd10, type: 2}
-  - m_RefCount: 2
+  - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: 3fb2d550552cc814d885dbebe073897c, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -47142,7 +47142,7 @@ Tilemap:
     m_Data: {fileID: 21300000, guid: ede45569f52cbd643b8482553d4df226, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 37
+  - m_RefCount: 36
     m_Data: {fileID: 21300000, guid: 748cd4256297afc44b2848b78a52f93e, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: 21300000, guid: c575cbed1124a8543bf121e56f5efee7, type: 3}
@@ -47150,7 +47150,7 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 13
     m_Data: {fileID: 21300000, guid: 9c3571ced376d0c479bc9ac006b107fa, type: 3}
-  - m_RefCount: 2
+  - m_RefCount: 3
     m_Data: {fileID: 21300000, guid: d044558aa8e80f14d93b20a0cd47cb75, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}

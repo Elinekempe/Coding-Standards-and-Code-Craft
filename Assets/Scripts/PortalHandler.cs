@@ -14,6 +14,12 @@ public class PortalHandler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // If coinCollector is not set in inspector, try to find it via singleton
+        if (coinCollector == null)
+        {
+            coinCollector = CoinCollector.Instance;
+        }
+
         GetComponent<SpriteRenderer>().enabled = false;
         Debug.Log("PortalHandler started");
 
@@ -32,6 +38,14 @@ public class PortalHandler : MonoBehaviour
 
     void Update()
     {
+        // If coinCollector is still null, try to get it again (handles scene reloads)
+        if (coinCollector == null)
+        {
+            coinCollector = CoinCollector.Instance;
+            if (coinCollector == null)
+                return; // Still not found, skip logic
+        }
+
         if (coinCollector.coin >= coinThreshold)
         {
             GetComponent<SpriteRenderer>().enabled = true;
