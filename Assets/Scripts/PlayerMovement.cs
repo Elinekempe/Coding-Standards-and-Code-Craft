@@ -93,6 +93,11 @@ public class PlayerMovement : MonoBehaviour
     // Detect when player enters collision with Ground or Wall
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.gameObject.CompareTag("Spike"))
+        {
+            Debug.Log("Player hit by spike!");
+            // Handle player damage here (e.g., take damage, respawn, etc.)
+        }
         if (wallJumping)
             return; // Prevent wall re-detection during wall jump
 

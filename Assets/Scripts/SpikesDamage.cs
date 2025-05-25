@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerHealth2D : MonoBehaviour
@@ -8,18 +9,19 @@ public class PlayerHealth2D : MonoBehaviour
     [Header("Health Settings")]
     public int maxLives = 3;
     public int hitsPerLife = 3;
-    
+
     [Header("UI Elements")]
-    public Image healthBar;
     public GameObject gameOverScreen;
-    
+    public static PlayerHealth2D Instance;
+    [SerializeField] private TextMeshProUGUI healthText;
+
     [Header("Effects")]
     public float respawnInvincibilityTime = 2f;
     public Color invincibleColor = new Color(1, 1, 1, 0.5f);
     public AudioClip damageSound;
     public AudioClip deathSound;
 
-    private int currentLives;
+    [SerializeField] private int currentLives;
     private int currentHits;
     private Vector3 respawnPosition;
     private bool isInvincible = false;
@@ -27,7 +29,7 @@ public class PlayerHealth2D : MonoBehaviour
     private Color normalColor;
     private AudioSource audioSource;
 
-    void Start()
+    private void Start()
     {
         currentLives = maxLives;
         currentHits = 0;
@@ -35,15 +37,17 @@ public class PlayerHealth2D : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         normalColor = spriteRenderer.color;
         audioSource = GetComponent<AudioSource>();
-        
-        UpdateHealthBar();
-        if (gameOverScreen) gameOverScreen.SetActive(false);
-    }
 
-    void OnCollisionEnter2D(Collision2D collision)
+        UpdateHealthText();
+        if (gameOverScreen)
+            gameOverScreen.SetActive(false);
+    }
+    private void OnTriggerEnter2D(Collider2D other)
+
     {
-        if (collision.gameObject.CompareTag("Spike") && !isInvincible)
+        if (other.gameObject.CompareTag("Spike") && !isInvincible)
         {
+            Debug.Log("Player hit by spike!");
             TakeDamage();
         }
     }
@@ -52,23 +56,22 @@ public class PlayerHealth2D : MonoBehaviour
     {
         currentHits++;
         PlaySound(damageSound);
-        
+
         if (currentHits >= hitsPerLife)
         {
             LoseLife();
             currentHits = 0;
         }
-        
-        UpdateHealthBar();
+
+        UpdateHealthText();
         StartCoroutine(FlashPlayer());
     }
 
-    private void UpdateHealthBar()
+    private void UpdateHealthText()
     {
-        if (healthBar)
+        if (healthText)
         {
-            float fillAmount = (float)(maxLives * hitsPerLife - (currentLives * hitsPerLife + currentHits)) / (maxLives * hitsPerLife);
-            healthBar.fillAmount = 1 - fillAmount;
+            healthText.text = $"Health: {currentLives} / {maxLives}";
         }
     }
 
@@ -87,7 +90,7 @@ public class PlayerHealth2D : MonoBehaviour
     {
         currentLives--;
         PlaySound(deathSound);
-        
+
         if (currentLives <= 0)
         {
             GameOver();
@@ -96,6 +99,7 @@ public class PlayerHealth2D : MonoBehaviour
         {
             Respawn();
         }
+        UpdateHealthText();
     }
 
     private void Respawn()
@@ -103,16 +107,16 @@ public class PlayerHealth2D : MonoBehaviour
         StartCoroutine(InvincibilityFrames());
         transform.position = respawnPosition;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        UpdateHealthBar();
+        UpdateHealthText();
     }
 
     private System.Collections.IEnumerator InvincibilityFrames()
     {
         isInvincible = true;
         spriteRenderer.color = invincibleColor;
-        
+
         yield return new WaitForSeconds(respawnInvincibilityTime);
-        
+
         isInvincible = false;
         spriteRenderer.color = normalColor;
     }
@@ -120,7 +124,8 @@ public class PlayerHealth2D : MonoBehaviour
     private void GameOver()
     {
         Time.timeScale = 0f; // Pause het spel
-        if (gameOverScreen) gameOverScreen.SetActive(true);
+        if (gameOverScreen)
+            gameOverScreen.SetActive(true);
     }
 
     private void PlaySound(AudioClip clip)
