@@ -55,10 +55,10 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W))
         {
             bool onRamp = IsOnRamp();
-            float velocityThreshold = 2f;
+            float velocityThreshold = 1f;
             float jumpImpulse = (onRamp && rb.linearVelocity.magnitude > velocityThreshold) ? 2f : jumpForce;
 
-            if (isOnWall && !isGrounded && Mathf.Abs(wallDirectionX) > 0.9f)
+            if (isOnWall && !isGrounded && Mathf.Abs(wallDirectionX) > 0.99f)
             {
                 InitiateWallJump();
             }
@@ -134,7 +134,7 @@ public class PlayerMovement : MonoBehaviour
         wallDirectionX = normal.x;
         wallDirectionY = normal.y;
 
-        if (Mathf.Abs(wallDirectionX) < 0.9f && Mathf.Abs(wallDirectionY) > 0.5f)
+        if (Mathf.Abs(wallDirectionX) < 0.99f && Mathf.Abs(wallDirectionY) > 0.5f)
         {
             // Player is on top of the wall
             isOnWall = false;
@@ -153,7 +153,7 @@ public class PlayerMovement : MonoBehaviour
         if (!isGrounded) return false;
         float absWallY = Mathf.Abs(wallDirectionY);
         float absWallX = Mathf.Abs(wallDirectionX);
-        return (absWallY >= 0.13f && absWallY <= 0.82f) || (absWallX >= 0.13f && absWallX <= 0.82f);
+        return (absWallY >= 0.13f && absWallY <= 0.98f) || (absWallX >= 0.13f && absWallX <= 0.98f);
     }
 
     public void GiveExtraJump()
