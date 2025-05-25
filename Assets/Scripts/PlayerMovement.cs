@@ -100,10 +100,6 @@ public class PlayerMovement : MonoBehaviour
         {
             CheckWallCollision(collision);
         }
-        if (collision.gameObject.CompareTag("Wall"))
-        {
-            CheckWallCollision(collision);
-        }
     }
 
     // Detect when player leaves collision with Ground or Wall
@@ -114,12 +110,7 @@ public class PlayerMovement : MonoBehaviour
             isOnWall = false;
             isGrounded = false;
         }
-        if (collision.gameObject.CompareTag("Wall"))
-        {
-            isOnWall = false;
-            isGrounded = false;
-        }
-    }
+            }
 
     private void CheckWallCollision(Collision2D collision)
     {

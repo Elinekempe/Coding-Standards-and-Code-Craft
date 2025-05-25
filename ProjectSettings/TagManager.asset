@@ -9,6 +9,7 @@ TagManager:
   - Wall
   - SecretCoin
   - JumpPot
+  - CoinText
   layers:
   - Default
   - TransparentFX

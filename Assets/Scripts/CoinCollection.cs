@@ -3,10 +3,10 @@ using UnityEngine;
 using TMPro;
 public class CoinCollector : MonoBehaviour
 {
-  public static CoinCollector Instance; // Singleton instance
-
+  public static CoinCollector Instance;
   [SerializeField] private TextMeshProUGUI coinText;
   public int coin = 0;
+
 
   private void Awake()
   {
@@ -26,6 +26,7 @@ public class CoinCollector : MonoBehaviour
   {
     if (other.CompareTag("Coin"))
     {
+
       coin++;
       coinText.text = "Coins: " + coin.ToString();
       Destroy(other.gameObject);
