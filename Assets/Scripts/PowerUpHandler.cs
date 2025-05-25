@@ -21,12 +21,10 @@ public class PowerUpHandler : MonoBehaviour
         {
             if (isJumpPot)
             {
-                Debug.Log("Jump Potion collected!");
                 playerMovement.GiveExtraJump();
             }
             else
             {
-                Debug.Log("Power-up collected!");
                 StartCoroutine(ActivatePowerUp());
             }
             Destroy(gameObject);

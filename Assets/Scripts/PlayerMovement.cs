@@ -110,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
             isOnWall = false;
             isGrounded = false;
         }
-            }
+    }
 
     private void CheckWallCollision(Collision2D collision)
     {
@@ -150,5 +150,10 @@ public class PlayerMovement : MonoBehaviour
     public void GiveExtraJump()
     {
         extraJumpsAvailable++;
+    }
+
+    public void ResetExtraJumps()
+    {
+        extraJumpsAvailable = 0;
     }
 }

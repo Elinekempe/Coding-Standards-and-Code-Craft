@@ -49700,7 +49700,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6562108012650150966, guid: 5119bd8394a08754182a615483afe96f, type: 3}
       propertyPath: coinThreshold
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

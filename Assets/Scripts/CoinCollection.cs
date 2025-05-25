@@ -7,6 +7,7 @@ public class CoinCollector : MonoBehaviour
   [SerializeField] private TextMeshProUGUI coinText;
   public int coin = 0;
 
+// le wee woo :)
 
   private void Awake()
   {
