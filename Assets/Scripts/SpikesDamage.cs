@@ -61,6 +61,14 @@ public class PlayerHealth2D : MonoBehaviour
             gameOverScreenObject.SetActive(false);
     }
 
+    private void Update()
+    {
+        if (currentLives <= 0 && gameOverScreenObject.activeSelf && Input.GetKeyDown(KeyCode.Space))
+        {
+            RetryGame();
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Spike") && !isInvincible)
@@ -166,7 +174,6 @@ public class PlayerHealth2D : MonoBehaviour
         currentLives = maxLives;
         UpdateHealthText();
         Respawn();
-
 
         Time.timeScale = 1f;
     }
