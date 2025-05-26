@@ -5,66 +5,80 @@ using UnityEngine.SceneManagement; // Nodig voor scene-load event
 
 public class CoinCollector : MonoBehaviour
 {
-    public static CoinCollector Instance;
+  public static CoinCollector Instance;
 
-    [SerializeField] private TextMeshProUGUI coinText;
-    public int coin = 0;
+  [SerializeField] private TextMeshProUGUI coinText;
+  public int coin = 0;
 
-    private void Awake()
+  private AudioManager audioManager; // Verwijzing naar AudioManager
+
+  private void Awake()
+  {
+    // Singleton pattern
+    if (Instance == null)
     {
-        // Singleton pattern
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-            SceneManager.sceneLoaded += OnSceneLoaded; // Luister naar scene-wisselingen
-        }
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
+      Instance = this;
+      DontDestroyOnLoad(gameObject);
+      SceneManager.sceneLoaded += OnSceneLoaded; // Luister naar scene-wisselingen
     }
-
-    private void OnDestroy()
+    else
     {
-        // Vergeet niet om het event te unsubscriben om geheugenlekken te voorkomen
-        if (Instance == this)
-        {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-        }
+      Destroy(gameObject);
+      return;
     }
+  }
 
-    // Wordt aangeroepen elke keer wanneer een nieuwe scene geladen is
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        // Zoek de nieuwe coinText in de scene en update de UI
-        coinText = GameObject.Find("CoinText")?.GetComponent<TextMeshProUGUI>();
-        UpdateCoinUI();
-    }
+  private void Start()
+  {
+    // Zoek de AudioManager in de scene
+    audioManager = FindAnyObjectByType<AudioManager>();
+  }
 
-    private void OnTriggerEnter2D(Collider2D other)
+  private void OnDestroy()
+  {
+    // Vergeet niet om het event te unsubscriben om geheugenlekken te voorkomen
+    if (Instance == this)
     {
-        if (other.CompareTag("Coin"))
-        {
-            coin++;
-            UpdateCoinUI();
-            Destroy(other.gameObject);
-        }
+      SceneManager.sceneLoaded -= OnSceneLoaded;
     }
+  }
 
-    // Aparte functie voor UI-update (hergebruikbaar)
-    private void UpdateCoinUI()
-    {
-        if (coinText != null)
-        {
-            coinText.text = "Coins: " + coin.ToString();
-        }
-    }
+  // Wordt aangeroepen elke keer wanneer een nieuwe scene geladen is
+  private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+  {
+    // Zoek de nieuwe coinText in de scene en update de UI
+    coinText = GameObject.Find("CoinText")?.GetComponent<TextMeshProUGUI>();
+    // Zoek de AudioManager opnieuw bij scene wissel
+    audioManager = FindAnyObjectByType<AudioManager>();
+    UpdateCoinUI();
+  }
 
-    public void ResetCoins()
+  private void OnTriggerEnter2D(Collider2D other)
+  {
+    if (other.CompareTag("Coin"))
     {
-        coin = 0;
-        UpdateCoinUI();
+      coin++;
+      UpdateCoinUI();
+      if (audioManager != null)
+      {
+        audioManager.PlaySFX(audioManager.coin);
+      }
+      Destroy(other.gameObject);
     }
+  }
+
+  // Aparte functie voor UI-update (hergebruikbaar)
+  private void UpdateCoinUI()
+  {
+    if (coinText != null)
+    {
+      coinText.text = "Coins: " + coin.ToString();
+    }
+  }
+
+  public void ResetCoins()
+  {
+    coin = 0;
+    UpdateCoinUI();
+  }
 }
