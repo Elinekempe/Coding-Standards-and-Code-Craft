@@ -163,9 +163,11 @@ public class PlayerHealth2D : MonoBehaviour
         CoinCollector.Instance.ResetCoins();
         gameOverScreenObject.SetActive(false);
 
-        UpdateHealthText();
         currentLives = maxLives;
-        
+        UpdateHealthText();
+        Respawn();
+
+
         Time.timeScale = 1f;
     }
 
