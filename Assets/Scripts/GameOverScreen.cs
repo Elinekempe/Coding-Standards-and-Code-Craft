@@ -5,15 +5,29 @@ using UnityEngine.SceneManagement;  // Voor scene management, indien nodig
 
 public class GameOverScreen : MonoBehaviour
 {
-    public TextMeshProUGUI coinsText;  // Gebruik TextMeshProUGUI i.p.v. Text
+    public TextMeshProUGUI coinsText;
 
     public void Setup(int score)
     {
         gameObject.SetActive(true);
-        coinsText.text = score.ToString() + " Coins";  // Toegevoegde spatie voor leesbaarheid
+        // Find and update the coinText only if the object exists
+        coinsText = GameObject.Find("DeathCoins")?.GetComponent<TextMeshProUGUI>();
+        if (coinsText != null && CoinCollector.Instance != null)
+        {
+            coinsText.text = CoinCollector.Instance.coin.ToString() + " Coins";
+        }
     }
     public void RestartButton()
     {
-        SceneManager.LoadScene("Level_1");  // Zorg ervoor dat de scene naam correct is
+        Debug.Log("Restarting game...");
+        PlayerHealth2D playerHealthInstance = FindObjectOfType<PlayerHealth2D>();
+        if (playerHealthInstance != null)
+        {
+            playerHealthInstance.RetryGame();
+        }
+        else
+        {
+            Debug.LogError("PlayerHealth2D instance not found. Cannot restart game.");
+        }
     }
 }

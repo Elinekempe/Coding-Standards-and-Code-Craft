@@ -12,6 +12,8 @@ TagManager:
   - CoinText
   - Spike
   - HealthText
+  - DeathCoins
+  - GameOverBackground
   layers:
   - Default
   - TransparentFX

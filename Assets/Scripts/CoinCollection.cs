@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement; // Nodig voor scene-load event
 public class CoinCollector : MonoBehaviour
 {
     public static CoinCollector Instance;
-    
+
     [SerializeField] private TextMeshProUGUI coinText;
     public int coin = 0;
 
@@ -60,5 +60,11 @@ public class CoinCollector : MonoBehaviour
         {
             coinText.text = "Coins: " + coin.ToString();
         }
+    }
+
+    public void ResetCoins()
+    {
+        coin = 0;
+        UpdateCoinUI();
     }
 }

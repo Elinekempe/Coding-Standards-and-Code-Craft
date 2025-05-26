@@ -29,6 +29,7 @@ public class PlayerHealth2D : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Color normalColor;
     private AudioSource audioSource;
+    private Vector2 teleportPositionLevel1 = new Vector2(-28f, -13f);
 
     private void Awake()
     {
@@ -44,6 +45,10 @@ public class PlayerHealth2D : MonoBehaviour
 
     private void Start()
     {
+        gameOverScreenObject = GameObject.FindWithTag("GameOverBackground");
+        gameOverScreen = gameOverScreenObject.GetComponent<GameOverScreen>();
+        healthText = GameObject.FindWithTag("HealthText")?.GetComponent<TextMeshProUGUI>();
+
         currentLives = maxLives;
         currentHits = 0;
         respawnPosition = transform.position;
@@ -60,7 +65,6 @@ public class PlayerHealth2D : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Spike") && !isInvincible)
         {
-            Debug.Log("Player hit by spike!");
             TakeDamage();
         }
     }
@@ -102,6 +106,7 @@ public class PlayerHealth2D : MonoBehaviour
     private void LoseLife()
     {
         currentLives--;
+        UpdateHealthText();
         PlaySound(deathSound);
 
         if (currentLives <= 0)
@@ -112,7 +117,6 @@ public class PlayerHealth2D : MonoBehaviour
         {
             Respawn();
         }
-        UpdateHealthText();
     }
 
     private void Respawn()
@@ -135,12 +139,14 @@ public class PlayerHealth2D : MonoBehaviour
 
     private void GameOver()
     {
-        Time.timeScale = 0f; // Pause het spel
+        Time.timeScale = 0f;
         if (gameOverScreenObject)
+        {
             gameOverScreenObject.SetActive(true);
+        }
 
         if (gameOverScreen)
-            gameOverScreen.Setup(currentLives); // Roep Setup aan op het GameOverScreen script
+            gameOverScreen.Setup(currentLives);
     }
 
     private void PlaySound(AudioClip clip)
@@ -151,11 +157,16 @@ public class PlayerHealth2D : MonoBehaviour
         }
     }
 
-    // Voor de retry knop
     public void RetryGame()
     {
+        SceneManager.LoadScene("Level_1");
+        CoinCollector.Instance.ResetCoins();
+        gameOverScreenObject.SetActive(false);
+
+        UpdateHealthText();
+        currentLives = maxLives;
+        
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void QuitGame()

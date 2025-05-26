@@ -161,15 +161,15 @@ public class PlayerMovement : MonoBehaviour
     {
         extraJumpsAvailable = 0;
     }
- public GameOverScreen gameOverScreen;
+    public GameOverScreen gameOverScreen;
 
-public void GameOver()
-{
-    if (gameOverScreen != null)
-        gameOverScreen.Setup(CoinCollector.Instance.coin);
-    else
-        Debug.LogError("gameOverScreen is niet gekoppeld in de Inspector!");
-}   
+    public void GameOver()
+    {
+        if (gameOverScreen != null)
+            gameOverScreen.Setup(CoinCollector.Instance.coin);
+        else
+            Debug.LogError("gameOverScreen is niet gekoppeld in de Inspector!");
+    }
 
 }
 
