@@ -1,36 +1,64 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement; // Nodig voor scene-load event
+
 public class CoinCollector : MonoBehaviour
 {
-  public static CoinCollector Instance;
-  [SerializeField] private TextMeshProUGUI coinText;
-  public int coin = 0;
+    public static CoinCollector Instance;
+    
+    [SerializeField] private TextMeshProUGUI coinText;
+    public int coin = 0;
 
-// le wee woo :)
-
-  private void Awake()
-  {
-    if (Instance == null)
+    private void Awake()
     {
-      Instance = this;
-      DontDestroyOnLoad(gameObject);
+        // Singleton pattern
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded; // Luister naar scene-wisselingen
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
-    else
-    {
-      Destroy(gameObject);
-      return;
-    }
-  }
 
-  private void OnTriggerEnter2D(Collider2D other)
-  {
-    if (other.CompareTag("Coin"))
+    private void OnDestroy()
     {
-
-      coin++;
-      coinText.text = "Coins: " + coin.ToString();
-      Destroy(other.gameObject);
+        // Vergeet niet om het event te unsubscriben om geheugenlekken te voorkomen
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
     }
-  }
+
+    // Wordt aangeroepen elke keer wanneer een nieuwe scene geladen is
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        // Zoek de nieuwe coinText in de scene en update de UI
+        coinText = GameObject.Find("CoinText")?.GetComponent<TextMeshProUGUI>();
+        UpdateCoinUI();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Coin"))
+        {
+            coin++;
+            UpdateCoinUI();
+            Destroy(other.gameObject);
+        }
+    }
+
+    // Aparte functie voor UI-update (hergebruikbaar)
+    private void UpdateCoinUI()
+    {
+        if (coinText != null)
+        {
+            coinText.text = "Coins: " + coin.ToString();
+        }
+    }
 }

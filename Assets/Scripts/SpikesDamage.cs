@@ -1,18 +1,19 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using TMPro;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerHealth2D : MonoBehaviour
 {
+    public static PlayerHealth2D Instance; // <-- Voeg deze regel toe!
+
     [Header("Health Settings")]
     public int maxLives = 3;
     public int hitsPerLife = 3;
 
     [Header("UI Elements")]
-    public GameObject gameOverScreen;
-    public static PlayerHealth2D Instance;
+    public GameObject gameOverScreenObject; // Het UI GameObject
+    public GameOverScreen gameOverScreen; // Verwijzing naar het GameOverScreen script
     [SerializeField] private TextMeshProUGUI healthText;
 
     [Header("Effects")]
@@ -29,6 +30,18 @@ public class PlayerHealth2D : MonoBehaviour
     private Color normalColor;
     private AudioSource audioSource;
 
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     private void Start()
     {
         currentLives = maxLives;
@@ -39,11 +52,11 @@ public class PlayerHealth2D : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
 
         UpdateHealthText();
-        if (gameOverScreen)
-            gameOverScreen.SetActive(false);
+        if (gameOverScreenObject)
+            gameOverScreenObject.SetActive(false);
     }
-    private void OnTriggerEnter2D(Collider2D other)
 
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Spike") && !isInvincible)
         {
@@ -106,8 +119,7 @@ public class PlayerHealth2D : MonoBehaviour
     {
         StartCoroutine(InvincibilityFrames());
         transform.position = respawnPosition;
-        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        UpdateHealthText();
+        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero; UpdateHealthText();
     }
 
     private System.Collections.IEnumerator InvincibilityFrames()
@@ -124,8 +136,11 @@ public class PlayerHealth2D : MonoBehaviour
     private void GameOver()
     {
         Time.timeScale = 0f; // Pause het spel
+        if (gameOverScreenObject)
+            gameOverScreenObject.SetActive(true);
+
         if (gameOverScreen)
-            gameOverScreen.SetActive(true);
+            gameOverScreen.Setup(currentLives); // Roep Setup aan op het GameOverScreen script
     }
 
     private void PlaySound(AudioClip clip)
@@ -140,13 +155,14 @@ public class PlayerHealth2D : MonoBehaviour
     public void RetryGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    // Voor de main menu knop
-    public void GoToMainMenu()
+    public void QuitGame()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 }
