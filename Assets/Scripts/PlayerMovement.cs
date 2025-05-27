@@ -62,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
         // Handle jump input with delay
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W))
         {
+            ExecuteJump();
             jumpInputPressed = true;
             jumpDelayTimer = jumpDelayTime;
         }
@@ -72,7 +73,7 @@ public class PlayerMovement : MonoBehaviour
             jumpDelayTimer -= Time.deltaTime;
             if (jumpDelayTimer <= 0f)
             {
-                ExecuteJump();
+
                 jumpInputPressed = false;
             }
         }
