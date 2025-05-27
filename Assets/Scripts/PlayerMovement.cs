@@ -19,6 +19,11 @@ public class PlayerMovement : MonoBehaviour
     private float wallJumpTime = 0.2f;
     private float wallJumpTimer = 0f;
 
+    // Jump delay variables
+    private bool jumpInputPressed = false;
+    private float jumpDelayTime = 0.2f; // 200ms delay
+    private float jumpDelayTimer = 0f;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -51,27 +56,44 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(clampedX, rb.linearVelocity.y);
         }
 
-        // Handle jumping
+        // Handle jump input with delay
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W))
         {
-            bool onRamp = IsOnRamp();
-            float velocityThreshold = 1f;
-            float jumpImpulse = (onRamp && rb.linearVelocity.magnitude > velocityThreshold) ? 2f : jumpForce;
+            jumpInputPressed = true;
+            jumpDelayTimer = jumpDelayTime;
+        }
 
-            if (isOnWall && !isGrounded && Mathf.Abs(wallDirectionX) > 0.99f)
+        // Update jump delay timer
+        if (jumpInputPressed)
+        {
+            jumpDelayTimer -= Time.deltaTime;
+            if (jumpDelayTimer <= 0f)
             {
-                InitiateWallJump();
+                ExecuteJump();
+                jumpInputPressed = false;
             }
-            else if (isGrounded)
-            {
-                rb.AddForce(Vector2.up * jumpImpulse, ForceMode2D.Impulse);
-            }
-            else if (extraJumpsAvailable > 0 && !isGrounded && !isOnWall)
-            {
-                rb.linearVelocity = Vector2.zero;
-                rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-                extraJumpsAvailable--;
-            }
+        }
+    }
+
+    private void ExecuteJump()
+    {
+        bool onRamp = IsOnRamp();
+        float velocityThreshold = 1f;
+        float jumpImpulse = (onRamp && rb.linearVelocity.magnitude > velocityThreshold) ? 2f : jumpForce;
+
+        if (isOnWall && !isGrounded && Mathf.Abs(wallDirectionX) > 0.99f)
+        {
+            InitiateWallJump();
+        }
+        else if (isGrounded)
+        {
+            rb.AddForce(Vector2.up * jumpImpulse, ForceMode2D.Impulse);
+        }
+        else if (extraJumpsAvailable > 0 && !isGrounded && !isOnWall)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            extraJumpsAvailable--;
         }
     }
 
