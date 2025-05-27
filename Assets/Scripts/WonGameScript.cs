@@ -84,7 +84,7 @@ public class WonGameScript : MonoBehaviour
         // Play win sound
         if (audioManager != null)
         {
-            audioManager.PlaySFX(audioManager.coin); // Use coin sound or add a win sound
+            audioManager.PlaySFX(audioManager.Gewonnen); // Use coin sound or add a win sound
         }
 
         // Find and update GameState text

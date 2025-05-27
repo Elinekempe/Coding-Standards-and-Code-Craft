@@ -3580,6 +3580,7 @@ MonoBehaviour:
   coin: {fileID: 8300000, guid: c7d413a451deb27408d1d64d7c4e5924, type: 3}
   potion: {fileID: 8300000, guid: 486e5ff8a936bd84e9a7a482ad4cb01e, type: 3}
   Spike: {fileID: 8300000, guid: 4c957464b53756347899a76a575b2d50, type: 3}
+  Gewonnen: {fileID: 8300000, guid: a8a0f236f02b685408ac0dc7a725670e, type: 3}
 --- !u!4 &806589634
 Transform:
   m_ObjectHideFlags: 0
@@ -4076,6 +4077,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1410410942}
   m_CullTransparentMesh: 1
+--- !u!1 &1459732217 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6498271527846251800, guid: 5119bd8394a08754182a615483afe96f, type: 3}
+  m_PrefabInstance: {fileID: 5707022141831906175}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1459732218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459732217}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 283caf6bd8461f940aa9fe5378d29e25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinCollector: {fileID: 0}
+  coinThreshold: 1
+  gameOverScreenObject: {fileID: 0}
+  gameOverScreen: {fileID: 0}
 --- !u!1 &1575407450
 GameObject:
   m_ObjectHideFlags: 0
@@ -48923,11 +48945,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2556841507652858662, guid: 5119bd8394a08754182a615483afe96f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 24.48
+      value: 24.7
       objectReference: {fileID: 0}
     - target: {fileID: 2556841507652858662, guid: 5119bd8394a08754182a615483afe96f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -14.167
+      value: -13.8
       objectReference: {fileID: 0}
     - target: {fileID: 2556841507652858662, guid: 5119bd8394a08754182a615483afe96f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -48976,7 +48998,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6498271527846251800, guid: 5119bd8394a08754182a615483afe96f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1459732218}
   m_SourcePrefab: {fileID: 100100000, guid: 5119bd8394a08754182a615483afe96f, type: 3}
 --- !u!1001 &8749024611686330572
 PrefabInstance:
