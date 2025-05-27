@@ -38,7 +38,7 @@ public class GameOverScreen : MonoBehaviour
         secretCoinsText = GameObject.Find("SecretCoins")?.GetComponent<TextMeshProUGUI>();
         if (secretCoinsText != null && CoinCollector.Instance != null)
         {
-            secretCoinsText.text = CoinCollector.Instance.SecretCoin.ToString() + " Secret Coins";
+            secretCoinsText.text = CoinCollector.Instance.SecretCoin.ToString() + " / 7 Secret Coins";
         }
     }
 
