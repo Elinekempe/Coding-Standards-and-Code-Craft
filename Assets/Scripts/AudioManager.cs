@@ -12,6 +12,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip teleport;
     public AudioClip coin;
     public AudioClip potion;
+    public AudioClip Spike;
 
 
     private void Start()

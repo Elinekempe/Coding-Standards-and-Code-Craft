@@ -5,7 +5,7 @@ using TMPro;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerHealth2D : MonoBehaviour
 {
-    public static PlayerHealth2D Instance; // <-- Voeg deze regel toe!
+    public static PlayerHealth2D Instance; // <-- Singleton
 
     [Header("Health Settings")]
     public int maxLives = 3;
@@ -19,8 +19,8 @@ public class PlayerHealth2D : MonoBehaviour
     [Header("Effects")]
     public float respawnInvincibilityTime = 2f;
     public Color invincibleColor = new Color(1, 1, 1, 0.5f);
-    public AudioClip damageSound;
     public AudioClip deathSound;
+    public AudioClip SpikeSound; // <-- Toegevoegd
 
     [SerializeField] private int currentLives;
     private int currentHits;
@@ -30,6 +30,7 @@ public class PlayerHealth2D : MonoBehaviour
     private Color normalColor;
     private AudioSource audioSource;
     private Vector2 teleportPositionLevel1 = new Vector2(-28f, -13f);
+    private AudioManager audioManager;
 
     private void Awake()
     {
@@ -48,6 +49,7 @@ public class PlayerHealth2D : MonoBehaviour
         gameOverScreenObject = GameObject.FindWithTag("GameOverBackground");
         gameOverScreen = gameOverScreenObject.GetComponent<GameOverScreen>();
         healthText = GameObject.FindWithTag("HealthText")?.GetComponent<TextMeshProUGUI>();
+        audioManager = FindAnyObjectByType<AudioManager>();
 
         currentLives = maxLives;
         currentHits = 0;
@@ -74,13 +76,14 @@ public class PlayerHealth2D : MonoBehaviour
         if (other.gameObject.CompareTag("Spike") && !isInvincible)
         {
             TakeDamage();
+            audioManager.PlaySFX(audioManager.Spike); // Speel spike geluid af
+
         }
     }
 
     public void TakeDamage()
     {
         currentHits++;
-        PlaySound(damageSound);
 
         if (currentHits >= hitsPerLife)
         {
