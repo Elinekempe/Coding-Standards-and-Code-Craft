@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float wallJumpForce = 15f;
     [SerializeField] private float maxGroundSpeed = 10f; // Maximum allowed speed on ground
     protected Rigidbody2D rb;
+    private AudioManager audioManager; // Verwijzing naar AudioManager zoals in CoinCollector
 
     private bool isGrounded = false;
     private bool isOnWall = false;
@@ -27,6 +28,8 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        audioManager = FindAnyObjectByType<AudioManager>();
+
     }
 
     private void Update()
@@ -188,7 +191,12 @@ public class PlayerMovement : MonoBehaviour
     public void GameOver()
     {
         if (gameOverScreen != null)
-            gameOverScreen.Setup(CoinCollector.Instance.coin);
+            gameOverScreen.Setup();
+        // Death sound afspelen via AudioManager (net zoals in CoinCollector)
+        if (audioManager != null && audioManager.death != null) // Zorg dat je een 'death' AudioClip hebt in AudioManager
+        {
+            audioManager.PlaySFX(audioManager.death);
+        }
         else
             Debug.LogError("gameOverScreen is niet gekoppeld in de Inspector!");
     }

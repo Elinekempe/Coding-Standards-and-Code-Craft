@@ -157,7 +157,7 @@ public class PlayerHealth2D : MonoBehaviour
         }
 
         if (gameOverScreen)
-            gameOverScreen.Setup(currentLives);
+            gameOverScreen.Setup();
     }
 
     private void PlaySound(AudioClip clip)

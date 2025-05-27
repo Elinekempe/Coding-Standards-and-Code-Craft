@@ -7,23 +7,9 @@ public class GameOverScreen : MonoBehaviour
 {
     public TextMeshProUGUI coinsText;
     public TextMeshProUGUI secretCoinsText;
-    private AudioManager audioManager; // Verwijzing naar AudioManager zoals in CoinCollector
-
-    private void Awake()
-    {
-        // Zoek de AudioManager bij awake
-        audioManager = FindAnyObjectByType<AudioManager>();
-    }
-
-    public void Setup(int score)
+    public void Setup()
     {
         gameObject.SetActive(true);
-
-        // Death sound afspelen via AudioManager (net zoals in CoinCollector)
-        if (audioManager != null && audioManager.death != null) // Zorg dat je een 'death' AudioClip hebt in AudioManager
-        {
-            audioManager.PlaySFX(audioManager.death);
-        }
 
         UpdateCoinsUI();
     }

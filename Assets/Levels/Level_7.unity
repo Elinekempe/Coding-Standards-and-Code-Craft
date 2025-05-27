@@ -858,11 +858,36 @@ PrefabInstance:
       propertyPath: teleportPosition.y
       value: 13
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6562108012650150966, guid: 5119bd8394a08754182a615483afe96f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6498271527846251800, guid: 5119bd8394a08754182a615483afe96f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 357807244}
   m_SourcePrefab: {fileID: 100100000, guid: 5119bd8394a08754182a615483afe96f, type: 3}
+--- !u!1 &357807243 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6498271527846251800, guid: 5119bd8394a08754182a615483afe96f, type: 3}
+  m_PrefabInstance: {fileID: 357807242}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &357807244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357807243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 283caf6bd8461f940aa9fe5378d29e25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coinCollector: {fileID: 0}
+  coinThreshold: 24
+  gameOverScreenObject: {fileID: 0}
+  gameOverScreen: {fileID: 0}
 --- !u!1 &362546863
 GameObject:
   m_ObjectHideFlags: 0
