@@ -9,6 +9,7 @@ public class CoinCollector : MonoBehaviour
 
   [SerializeField] private TextMeshProUGUI coinText;
   public int coin = 0;
+  public int SecretCoin = 0;
 
   private AudioManager audioManager; // Verwijzing naar AudioManager
 
@@ -65,9 +66,19 @@ public class CoinCollector : MonoBehaviour
       }
       Destroy(other.gameObject);
     }
+    
+    if (other.CompareTag("SecretCoin"))
+    {
+      SecretCoin += 1;
+      if (audioManager != null)
+      {
+        audioManager.PlaySFX(audioManager.coin);
+      }
+      Destroy(other.gameObject);
+    }
   }
 
-  // Aparte functie voor UI-update (hergebruikbaar)
+  // Aparte functie voor UI-update (herbruikbaar)
   private void UpdateCoinUI()
   {
     if (coinText != null)
@@ -79,6 +90,7 @@ public class CoinCollector : MonoBehaviour
   public void ResetCoins()
   {
     coin = 0;
+    SecretCoin = 0;
     UpdateCoinUI();
   }
 }

@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class GameOverScreen : MonoBehaviour
 {
     public TextMeshProUGUI coinsText;
+    public TextMeshProUGUI secretCoinsText;
     private AudioManager audioManager; // Verwijzing naar AudioManager zoals in CoinCollector
 
     private void Awake()
@@ -33,6 +34,11 @@ public class GameOverScreen : MonoBehaviour
         if (coinsText != null && CoinCollector.Instance != null)
         {
             coinsText.text = CoinCollector.Instance.coin.ToString() + " Coins";
+        }
+        secretCoinsText = GameObject.Find("SecretCoins")?.GetComponent<TextMeshProUGUI>();
+        if (secretCoinsText != null && CoinCollector.Instance != null)
+        {
+            secretCoinsText.text = CoinCollector.Instance.SecretCoin.ToString() + " Secret Coins";
         }
     }
 
