@@ -9,16 +9,24 @@ public class PowerUpHandler : MonoBehaviour
     [SerializeField] private bool isJumpPot = false;
 
     private PlayerMovement playerMovement;
+    private AudioManager audioManager; // Voeg deze regel toe
 
     private void Start()
     {
         playerMovement = FindFirstObjectByType<PlayerMovement>();
+        audioManager = FindAnyObjectByType<AudioManager>(); // AudioManager zoeken
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
+            // Speel potion audio af
+            if (audioManager != null)
+            {
+                audioManager.PlaySFX(audioManager.potion);
+            }
+
             if (isJumpPot)
             {
                 playerMovement.GiveExtraJump();

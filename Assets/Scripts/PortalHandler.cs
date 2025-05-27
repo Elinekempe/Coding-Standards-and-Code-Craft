@@ -11,6 +11,8 @@ public class PortalHandler : MonoBehaviour
     public static Vector2 nextSceneSpawnPosition;
     public static bool shouldTeleport = false;
 
+    private AudioManager audioManager; // Voeg deze regel toe
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,7 +22,10 @@ public class PortalHandler : MonoBehaviour
             coinCollector = CoinCollector.Instance;
         }
 
+        audioManager = FindAnyObjectByType<AudioManager>(); // AudioManager zoeken
+
         GetComponent<SpriteRenderer>().enabled = false;
+        Debug.Log("PortalHandler started");
 
         // Check if player should be teleported in this scene
         if (shouldTeleport)
@@ -30,6 +35,7 @@ public class PortalHandler : MonoBehaviour
             {
                 player.transform.position = nextSceneSpawnPosition;
                 shouldTeleport = false;
+                Debug.Log($"Player teleported to {nextSceneSpawnPosition}");
             }
         }
     }
@@ -58,14 +64,16 @@ public class PortalHandler : MonoBehaviour
     {
         if (GetComponent<SpriteRenderer>().enabled && other.CompareTag("Player"))
         {
+            Debug.Log("Portal touched - loading scene and teleporting player");
             nextSceneSpawnPosition = teleportPosition;
             shouldTeleport = true;
 
-            // Reset extra jumps before changing scene
-            PlayerMovement playerMovement = other.GetComponent<PlayerMovement>();
-            if (playerMovement != null)
+            // Speel teleport audio af
+            if (audioManager == null)
+                audioManager = FindAnyObjectByType<AudioManager>();
+            if (audioManager != null)
             {
-                playerMovement.ResetExtraJumps();
+                audioManager.PlaySFX(audioManager.teleport);
             }
 
             if (!string.IsNullOrEmpty(sceneToLoad))
