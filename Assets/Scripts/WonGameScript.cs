@@ -5,8 +5,8 @@ public class WonGameScript : MonoBehaviour
 {
     [SerializeField] private CoinCollector coinCollector;
     [SerializeField] private int coinThreshold = 10; // Set required coins to win
-    [SerializeField] private GameObject gameOverScreenObject; // Serialized for Inspector
-    [SerializeField] private GameOverScreen gameOverScreen; // Serialized for Inspector
+    private PlayerHealth2D playerHealth2D; // Reference to player health
+    private GameOverScreen gameOverScreen; // Now getting from player
     private AudioManager audioManager;
     private bool gameWon = false; // Track if game is won
 
@@ -19,14 +19,15 @@ public class WonGameScript : MonoBehaviour
             coinCollector = CoinCollector.Instance;
         }
 
-        // If not set in inspector, find them
-        if (gameOverScreenObject == null)
+        // Get reference to PlayerHealth2D and its GameOverScreen
+        playerHealth2D = FindObjectOfType<PlayerHealth2D>();
+        if (playerHealth2D != null)
         {
-            gameOverScreenObject = GameObject.FindWithTag("GameOverBackground");
+            gameOverScreen = playerHealth2D.gameOverScreen;
         }
-        if (gameOverScreen == null && gameOverScreenObject != null)
+        else
         {
-            gameOverScreen = gameOverScreenObject.GetComponent<GameOverScreen>();
+            Debug.LogWarning("PlayerHealth2D not found. GameOverScreen won't work properly.");
         }
 
         audioManager = FindAnyObjectByType<AudioManager>();
@@ -45,7 +46,7 @@ public class WonGameScript : MonoBehaviour
         }
 
         // Handle restart input when game is won
-        if (gameWon && gameOverScreenObject.activeSelf && Input.GetKeyDown(KeyCode.Space))
+        if (gameWon && gameOverScreen && Input.GetKeyDown(KeyCode.Space))
         {
             RestartGame();
         }
@@ -73,18 +74,21 @@ public class WonGameScript : MonoBehaviour
         gameWon = true;
         Time.timeScale = 0f; // Freeze time like in GameOver
 
-        if (gameOverScreenObject)
+        // Use GameOverScreen directly from PlayerMovement
+        if (gameOverScreen != null)
         {
-            gameOverScreenObject.SetActive(true);
-        }
-
-        if (gameOverScreen)
+            gameOverScreen.gameObject.SetActive(true);
             gameOverScreen.Setup();
+        }
+        else
+        {
+            Debug.LogWarning("GameOverScreen not available from PlayerMovement.");
+        }
 
         // Play win sound
         if (audioManager != null)
         {
-            audioManager.PlaySFX(audioManager.Gewonnen); // Use coin sound or add a win sound
+            audioManager.PlaySFX(audioManager.Gewonnen);
         }
 
         // Find and update GameState text

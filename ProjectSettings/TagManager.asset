@@ -15,6 +15,7 @@ TagManager:
   - DeathCoins
   - GameOverBackground
   - Audio
+  - GameState
   layers:
   - Default
   - TransparentFX
