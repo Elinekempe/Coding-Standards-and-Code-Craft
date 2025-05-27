@@ -49085,7 +49085,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5090008165005715896, guid: 362553bd6239ecf479dee76f84e931aa, type: 3}
       propertyPath: coin
-      value: 24
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5090008165005715896, guid: 362553bd6239ecf479dee76f84e931aa, type: 3}
       propertyPath: coinText
