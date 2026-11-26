@@ -15,15 +15,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float wallDirectionY = 0f;
 
     [SerializeField] private int extraJumpsAvailable = 0;
+    [SerializeField] private float coyoteTime = 0.1f;
+    [SerializeField] private float jumpBufferTime = 0.15f;
+    private float coyoteTimer = 0f;
+    private float jumpBufferTimer = 0f;
 
     private bool wallJumping = false;
     private float wallJumpTime = 0.2f;
     private float wallJumpTimer = 0f;
-
-    // Jump delay variables
-    private bool jumpInputPressed = false;
-    private float jumpDelayTime = 0.2f; // 200ms delay
-    private float jumpDelayTimer = 0f;
 
     private void Awake()
     {
@@ -59,28 +58,25 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(clampedX, rb.linearVelocity.y);
         }
 
-        // Handle jump input with delay
+        coyoteTimer = isGrounded ? coyoteTime : Mathf.Max(0f, coyoteTimer - Time.deltaTime);
+
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W))
         {
-            ExecuteJump();
-            jumpInputPressed = true;
-            jumpDelayTimer = jumpDelayTime;
+            jumpBufferTimer = jumpBufferTime;
         }
-
-        // Update jump delay timer
-        if (jumpInputPressed)
+        else
         {
-            jumpDelayTimer -= Time.deltaTime;
-            if (jumpDelayTimer <= 0f)
-            {
-
-                jumpInputPressed = false;
-            }
+            jumpBufferTimer = Mathf.Max(0f, jumpBufferTimer - Time.deltaTime);
         }
+
+        ExecuteJump();
     }
 
     private void ExecuteJump()
     {
+        if (jumpBufferTimer <= 0f)
+            return;
+
         bool onRamp = IsOnRamp();
         float velocityThreshold = 1f;
         float jumpImpulse = (onRamp && rb.linearVelocity.magnitude > velocityThreshold) ? 2f : jumpForce;
@@ -88,16 +84,20 @@ public class PlayerMovement : MonoBehaviour
         if (isOnWall && !isGrounded && Mathf.Abs(wallDirectionX) > 0.99f)
         {
             InitiateWallJump();
+            jumpBufferTimer = 0f;
         }
-        else if (isGrounded)
+        else if (isGrounded || coyoteTimer > 0f)
         {
             rb.AddForce(Vector2.up * jumpImpulse, ForceMode2D.Impulse);
+            coyoteTimer = 0f;
+            jumpBufferTimer = 0f;
         }
         else if (extraJumpsAvailable > 0 && !isGrounded && !isOnWall)
         {
             rb.linearVelocity = Vector2.zero;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             extraJumpsAvailable--;
+            jumpBufferTimer = 0f;
         }
     }
 
@@ -203,4 +203,3 @@ public class PlayerMovement : MonoBehaviour
     }
 
 }
-

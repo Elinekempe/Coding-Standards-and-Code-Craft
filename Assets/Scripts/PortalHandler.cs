@@ -50,7 +50,7 @@ public class PortalHandler : MonoBehaviour
                 return; // Still not found, skip logic
         }
 
-        if (coinCollector.coin >= coinThreshold)
+        if (coinCollector.Coin >= coinThreshold)
         {
             GetComponent<SpriteRenderer>().enabled = true;
         }

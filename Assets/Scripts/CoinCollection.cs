@@ -1,96 +1,90 @@
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using UnityEngine.SceneManagement; // Nodig voor scene-load event
+using UnityEngine.SceneManagement;
 
 public class CoinCollector : MonoBehaviour
 {
-  public static CoinCollector Instance;
+    public static CoinCollector Instance;
 
-  [SerializeField] private TextMeshProUGUI coinText;
-  public int coin = 0;
-  public int SecretCoin = 0;
+    [SerializeField] private TextMeshProUGUI coinText;
 
-  private AudioManager audioManager; // Verwijzing naar AudioManager
+    public int Coin = 0;
+    public int SecretCoin = 0;
 
-  private void Awake()
-  {
-    // Singleton pattern
-    if (Instance == null)
+    private AudioManager audioManager;
+
+    private void Awake()
     {
-      Instance = this;
-      DontDestroyOnLoad(gameObject);
-      SceneManager.sceneLoaded += OnSceneLoaded; // Luister naar scene-wisselingen
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
-    else
+
+    private void Start()
     {
-      Destroy(gameObject);
-      return;
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
-  }
 
-  private void Start()
-  {
-    // Zoek de AudioManager in de scene
-    audioManager = FindAnyObjectByType<AudioManager>();
-  }
-
-  private void OnDestroy()
-  {
-    // Vergeet niet om het event te unsubscriben om geheugenlekken te voorkomen
-    if (Instance == this)
+    private void OnDestroy()
     {
-      SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
     }
-  }
 
-  // Wordt aangeroepen elke keer wanneer een nieuwe scene geladen is
-  private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-  {
-    // Zoek de nieuwe coinText in de scene en update de UI
-    coinText = GameObject.Find("CoinText")?.GetComponent<TextMeshProUGUI>();
-    // Zoek de AudioManager opnieuw bij scene wissel
-    audioManager = FindAnyObjectByType<AudioManager>();
-    UpdateCoinUI();
-  }
-
-  private void OnTriggerEnter2D(Collider2D other)
-  {
-    if (other.CompareTag("Coin"))
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-      coin++;
-      UpdateCoinUI();
-      if (audioManager != null)
-      {
-        audioManager.PlaySFX(audioManager.coin);
-      }
-      Destroy(other.gameObject);
+        coinText = GameObject.Find("CoinText")?.GetComponent<TextMeshProUGUI>();
+        audioManager = FindAnyObjectByType<AudioManager>();
+        UpdateCoinUI();
     }
-    
-    if (other.CompareTag("SecretCoin"))
-    {
-      SecretCoin += 1;
-      if (audioManager != null)
-      {
-        audioManager.PlaySFX(audioManager.coin);
-      }
-      Destroy(other.gameObject);
-    }
-  }
 
-  // Aparte functie voor UI-update (herbruikbaar)
-  private void UpdateCoinUI()
-  {
-    if (coinText != null)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-      coinText.text = "Coins: " + coin.ToString();
+        if (other.CompareTag("Coin"))
+        {
+            Coin++;
+            CollectCoin(other.gameObject);
+        }
+        else if (other.CompareTag("SecretCoin"))
+        {
+            SecretCoin++;
+            CollectCoin(other.gameObject);
+        }
     }
-  }
 
-  public void ResetCoins()
-  {
-    coin = 0;
-    SecretCoin = 0;
-    UpdateCoinUI();
-  }
+    private void CollectCoin(GameObject coinObject)
+    {
+        UpdateCoinUI();
+
+        if (audioManager != null)
+        {
+            audioManager.PlaySFX(audioManager.coin);
+        }
+
+        Destroy(coinObject);
+    }
+
+    private void UpdateCoinUI()
+    {
+        if (coinText != null)
+        {
+            coinText.text = "Coins: " + Coin.ToString();
+        }
+    }
+
+    public void ResetCoins()
+    {
+        Coin = 0;
+        SecretCoin = 0;
+        UpdateCoinUI();
+    }
 }

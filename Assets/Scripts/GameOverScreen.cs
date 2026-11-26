@@ -19,7 +19,7 @@ public class GameOverScreen : MonoBehaviour
         coinsText = GameObject.Find("DeathCoins")?.GetComponent<TextMeshProUGUI>();
         if (coinsText != null && CoinCollector.Instance != null)
         {
-            coinsText.text = CoinCollector.Instance.coin.ToString() + " Coins";
+            coinsText.text = CoinCollector.Instance.Coin.ToString() + " Coins";
         }
         secretCoinsText = GameObject.Find("SecretCoins")?.GetComponent<TextMeshProUGUI>();
         if (secretCoinsText != null && CoinCollector.Instance != null)
