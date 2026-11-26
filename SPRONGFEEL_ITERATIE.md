@@ -40,3 +40,6 @@ Mijn eerste ontwerpkeuzes zijn daarom:
 Van de bibliotheek. 
 - GameSpot, [“Celeste Dev Explains How They Made Their Game Feel So Good”](https://www.gamespot.com/articles/celeste-dev-explains-how-they-made-their-game-feel/1100-6474775/) (2020), over onder meer coyote time en jump buffering in *Celeste*.
 - Coyote Time!, [Game](https://agentnam.itch.io/coyote-time-demo)
+
+## Github
+[Github page](https://github.com/Elinekempe/Coding-Standards-and-Code-Craft)
