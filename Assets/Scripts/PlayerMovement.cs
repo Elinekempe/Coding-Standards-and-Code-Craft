@@ -33,9 +33,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        float horizontalInput = Input.GetAxis("Horizontal");
-
+       float horizontalInput = 0f;
+if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) horizontalInput -= 1f;
+if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontalInput += 1f;
+        Debug.Log($"Horizontal={horizontalInput:F2}, A={Input.GetKey(KeyCode.A)}, Left={Input.GetKey(KeyCode.LeftArrow)}");
         // Prevent horizontal movement for a short time after wall jump
+
+        if(Mathf.Abs(horizontalInput) < 0.01f && Mathf.Abs(rb.linearVelocity.x) > 0.05f)
+        Debug.Log("Raw Horizontal=" + Input.GetAxisRaw("Horizontal") + 
+        " | Joysticks=" + string.Join(", ", Input.GetJoystickNames()));
         if (wallJumping)
         {
             wallJumpTimer -= Time.deltaTime;
