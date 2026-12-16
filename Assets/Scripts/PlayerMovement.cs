@@ -1,7 +1,10 @@
-using System;
 using UnityEngine;
+
 public class PlayerMovement : MonoBehaviour
 {
+    private const float GroundNormalThreshold = 0.5f;
+    private const float WallNormalThreshold = 0.99f;
+
     [SerializeField] public float speed;
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float wallJumpForce = 15f;
@@ -23,25 +26,21 @@ public class PlayerMovement : MonoBehaviour
     private bool wallJumping = false;
     private float wallJumpTime = 0.2f;
     private float wallJumpTimer = 0f;
+    private bool hasWallJumpedSinceGrounded;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         audioManager = FindAnyObjectByType<AudioManager>();
-
     }
 
     private void Update()
     {
-       float horizontalInput = 0f;
-if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) horizontalInput -= 1f;
-if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontalInput += 1f;
-        Debug.Log($"Horizontal={horizontalInput:F2}, A={Input.GetKey(KeyCode.A)}, Left={Input.GetKey(KeyCode.LeftArrow)}");
-        // Prevent horizontal movement for a short time after wall jump
-
-        if(Mathf.Abs(horizontalInput) < 0.01f && Mathf.Abs(rb.linearVelocity.x) > 0.05f)
-        Debug.Log("Raw Horizontal=" + Input.GetAxisRaw("Horizontal") + 
-        " | Joysticks=" + string.Join(", ", Input.GetJoystickNames()));
+        float horizontalInput = 0f;
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+            horizontalInput -= 1f;
+        if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+            horizontalInput += 1f;
         if (wallJumping)
         {
             wallJumpTimer -= Time.deltaTime;
@@ -51,13 +50,11 @@ if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontalInput
             }
         }
 
-        // Normal movement - always allow horizontal input unless wall jumping
         if (!wallJumping)
         {
             rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
         }
 
-        // Clamp velocity when on ground
         if (isGrounded)
         {
             float clampedX = Mathf.Clamp(rb.linearVelocity.x, -maxGroundSpeed, maxGroundSpeed);
@@ -98,9 +95,9 @@ if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontalInput
             coyoteTimer = 0f;
             jumpBufferTimer = 0f;
         }
-        else if (extraJumpsAvailable > 0 && !isGrounded && !isOnWall)
+        else if (extraJumpsAvailable > 0 && !isGrounded && !isOnWall && !hasWallJumpedSinceGrounded)
         {
-            rb.linearVelocity = Vector2.zero;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             extraJumpsAvailable--;
             jumpBufferTimer = 0f;
@@ -120,22 +117,26 @@ if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontalInput
         wallJumping = true;
         wallJumpTimer = wallJumpTime;
         isOnWall = false;
+        hasWallJumpedSinceGrounded = true;
     }
 
     // Detect when player enters collision with Ground or Wall
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Spike"))
-        {
-            Debug.Log("Player hit by spike!");
-            // Handle player damage here (e.g., take damage, respawn, etc.)
-        }
         if (wallJumping)
-            return; // Prevent wall re-detection during wall jump
+            return;
 
         if (collision.gameObject.CompareTag("Ground"))
         {
-            CheckWallCollision(collision);
+            UpdateContactState(collision);
+        }
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (!wallJumping && collision.gameObject.CompareTag("Ground"))
+        {
+            UpdateContactState(collision);
         }
     }
 
@@ -149,29 +150,41 @@ if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontalInput
         }
     }
 
-    private void CheckWallCollision(Collision2D collision)
+    private void UpdateContactState(Collision2D collision)
     {
-        // Get collision contact point for accurate direction detection with tilemaps
-        ContactPoint2D[] contacts = new ContactPoint2D[1];
-        collision.GetContacts(contacts);
+        bool hasGroundContact = false;
+        bool hasWallContact = false;
+        Vector2 groundNormal = Vector2.zero;
+        Vector2 wallNormal = Vector2.zero;
 
-        // Normal points away from the surface
-        Vector2 normal = contacts[0].normal;
-
-        // Store wall direction for wall jumping
-        wallDirectionX = normal.x;
-        wallDirectionY = normal.y;
-
-        if (Mathf.Abs(wallDirectionX) < 0.99f && Mathf.Abs(wallDirectionY) > 0.5f)
+        for (int i = 0; i < collision.contactCount; i++)
         {
-            // Player is on top of the wall
-            isOnWall = false;
-            isGrounded = true;
+            Vector2 normal = collision.GetContact(i).normal;
+            if (normal.y > GroundNormalThreshold)
+            {
+                hasGroundContact = true;
+                groundNormal = normal;
+            }
+            else if (Mathf.Abs(normal.x) > WallNormalThreshold)
+            {
+                hasWallContact = true;
+                wallNormal = normal;
+            }
         }
-        else
+
+        if (hasGroundContact)
         {
-            // Player is on the side of the wall
+            isGrounded = true;
+            isOnWall = false;
+            hasWallJumpedSinceGrounded = false;
+            wallDirectionX = groundNormal.x;
+            wallDirectionY = groundNormal.y;
+        }
+        else if (hasWallContact)
+        {
             isOnWall = true;
+            wallDirectionX = wallNormal.x;
+            wallDirectionY = wallNormal.y;
         }
     }
 
